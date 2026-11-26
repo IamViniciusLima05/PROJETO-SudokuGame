@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SudokuGame | Sudoku no navegador</title>
+  <meta name="description" content="Sudoku com quebra-cabeças gerados na hora, quatro níveis, anotações, dicas, cronômetro e progresso salvo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <h1 class="marca">Sudoku</h1>
+      <div class="info">
+        <span class="nivel-tag" id="nivel-tag">Médio</span>
+        <span>Erros <b id="erros">0/3</b></span>
+        <span class="tempo"><b id="tempo">00:00</b> <button class="icone" id="pausa" aria-label="Pausar">❚❚</button></span>
+      </div>
+    </header>
+
+    <div class="area">
+      <div class="grade-wrap">
+        <div class="grade" id="grade" role="grid" aria-label="Tabuleiro de sudoku"></div>
+        <div class="cortina" id="cortina" hidden><p>Pausado</p><button class="btn" id="retomar">▶ Continuar</button></div>
+        <div class="cortina vitoria" id="vitoria" hidden><p>🎉 Resolvido!</p><span id="vitoria-txt"></span><button class="btn" id="de-novo">Novo jogo</button></div>
+      </div>
+
+      <aside class="lado">
+        <div class="ferramentas">
+          <button class="ferr" id="desfazer"><span>↶</span>Desfazer</button>
+          <button class="ferr" id="apagar"><span>⌫</span>Apagar</button>
+          <button class="ferr" id="notas" aria-pressed="false"><span>✎</span>Notas <i id="notas-on">off</i></button>
+          <button class="ferr" id="dica"><span>💡</span>Dica <i id="dicas-rest">3</i></button>
+        </div>
+        <div class="teclado" id="teclado"></div>
+        <div class="novo">
+          <label for="nivel">Novo jogo</label>
+          <div class="novo-linha">
+            <select id="nivel"><option value="facil">Fácil</option><option value="medio" selected>Médio</option><option value="dificil">Difícil</option><option value="expert">Expert</option></select>
+            <button class="btn" id="novo">Gerar</button>
+          </div>
+        </div>
+        <p class="melhores" id="melhores"></p>
+      </aside>
+    </div>
+  </main>
+  <div class="toast" id="toast" role="status" hidden></div>
+  <script src="js/script.js"></script>
+</body>
+</html>
